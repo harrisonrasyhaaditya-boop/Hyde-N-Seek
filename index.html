@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hyde n Seek - Core Gameplay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-open">
+<div id="menu">
+  <div id="menuBox">
+    <img id="logo" src="assets/title.png" alt="Hyde n Seek">
+    <button id="continueBtn" class="imgbtn" type="button" hidden><span>CONTINUE<small id="contInfo"></small></span></button>
+    <button id="startBtn" class="imgbtn" type="button"><span>NEW GAME</span></button>
+    <button id="settingsBtn" class="imgbtn" type="button"><span>SETTINGS</span></button>
+  </div>
+</div>
+<div id="hud">
+  <span>LV <b id="hLevel">1</b></span>
+  <span>SKOR <b id="hScore">0</b></span>
+  <span>NYAWA <b id="hLives"></b></span>
+  <span>ENEMY <b id="hEnemy">0</b></span>
+  <span id="mode">HIDE</span>
+  <button id="pbtn" aria-label="Pause">II</button>
+</div>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="ov"></div>
+</div>
+<div id="settings" hidden>
+  <div class="panel settings">
+    <h2>SETTINGS</h2>
+    <div class="pbody">
+      <label>MUSIC <input type="range" id="sMusic" min="0" max="100"></label>
+      <label>SFX <input type="range" id="sSfx" min="0" max="100"></label>
+      <button id="sBack" class="imgbtn"><span>Back</span></button>
+    </div>
+  </div>
+</div>
+<div id="joy"><div id="knob"></div></div>
+
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
