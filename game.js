@@ -356,19 +356,12 @@ function update(dt) {
     else if (G.hunterT <= 3 && Math.ceil(G.hunterT) !== G.tickN) { G.tickN = Math.ceil(G.hunterT); AUDIO.sfx('tick'); }   // bip tiap detik di 3 detik terakhir
   }
 
-  // boost
-G.boosts = G.boosts.filter(b => {
-  const bx = b.x + .5, by = b.y + .5;
-
-  if (pd(p, { x: bx, y: by }) < .6) {
-    G.boostT = CFG.BOOST_TIME;
-    G.score += CFG.SCORE.boost;
-    AUDIO.sfx('boost');
-    return false;
-  }
-
-  return true;
-});
+  // boost (player & enemy)
+  G.boosts = G.boosts.filter(b => {
+    const bx = b.x + .5, by = b.y + .5;
+    if (pd(p, { x: bx, y: by }) < .6) { G.boostT = CFG.BOOST_TIME; G.score += CFG.SCORE.boost; AUDIO.sfx('boost'); return false; }
+    return true;
+  });
 
   updateEnemies(dt);
 
